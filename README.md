@@ -58,6 +58,27 @@ The backend must allow the page's origin — it allows `127.0.0.1:5500` and
 
 The draft is read-only here. Nothing on this page is stored in the browser.
 
+## Deploy on Render
+
+Static Site from this repository (`render.yaml` is included):
+
+| Setting | Value |
+| --- | --- |
+| Type | Static Site |
+| Root Directory | `frontend` |
+| Build Command | `bash build.sh` |
+| Publish Directory | `.` |
+
+`build.sh` writes `config.js` from one environment variable:
+
+| Key | Example value |
+| --- | --- |
+| `API_BASE` | `https://brasswork-api.onrender.com` |
+
+Set that to the backend service's URL, and add this site's origin to the
+backend's `ALLOWED_ORIGINS`. Without it the page builds with the local default
+and cannot reach the API.
+
 ## API calls used
 
 `GET /api/summary`, `GET /api/applications`, `GET /api/applications/{id}`,

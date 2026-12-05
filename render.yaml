@@ -4,11 +4,11 @@ services:
     runtime: static
     rootDir: .
     buildCommand: bash build.sh
-    staticPublishPath: .
+    staticPublishPath: frontend
     envVars:
       # Where the review API lives (the brasswork_backend service).
       - key: API_BASE
-        value: https://brasswork-api.onrender.com
+        value: https://brasswork-backend.onrender.com
     headers:
       - path: /*
         name: Cache-Control

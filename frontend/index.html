@@ -8,51 +8,98 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <h1>Brasswork application review</h1>
-      <p class="tagline">The model drafts. A person decides.</p>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">B</span>
+      <div>
+        <h1>Brasswork application review</h1>
+        <p class="tagline">The model drafts. A person decides.</p>
+      </div>
     </div>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab active" data-view="dashboard" type="button">Dashboard</button>
+      <button class="tab" data-view="queue" type="button">Review queue</button>
+    </nav>
     <div class="topbar-right">
-      <div id="summary" class="summary"></div>
       <a id="export-link" class="button ghost" href="#">Export decisions.csv</a>
     </div>
   </header>
 
-  <main class="layout">
-    <section class="list-pane" aria-label="Applications">
-      <div class="filters">
-        <input id="search" type="search" placeholder="Search name, id, text…" autocomplete="off">
-        <div class="filter-row">
-          <select id="filter-review">
-            <option value="">Any review state</option>
-            <option value="yes">Needs review</option>
-            <option value="no">No review flag</option>
-          </select>
-          <select id="filter-decision">
-            <option value="">Any decision</option>
-            <option value="none">Undecided</option>
-            <option value="book_induction">Book induction</option>
-            <option value="request_info">Ask for more info</option>
-            <option value="decline">Decline</option>
-          </select>
-        </div>
-        <div class="filter-row">
-          <select id="filter-area">
-            <option value="">Any area</option>
-          </select>
-          <select id="filter-rule">
-            <option value="">Any rule result</option>
-            <option value="fail">Has a failed check</option>
-            <option value="unclear">Has an unclear check</option>
-          </select>
-        </div>
-        <p id="list-count" class="count"></p>
+  <main>
+    <section id="view-dashboard" class="view dashboard">
+      <div id="kpis" class="kpi-grid"></div>
+
+      <div class="dash-grid">
+        <section class="card">
+          <div class="card-head">
+            <h3>Decision mix</h3>
+            <span id="decided-note" class="muted small"></span>
+          </div>
+          <div id="decision-bars" class="bars"></div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <h3>Requests by area</h3>
+            <span class="muted small">requested areas</span>
+          </div>
+          <div id="area-bars" class="bars"></div>
+        </section>
       </div>
-      <ul id="list" class="list"></ul>
+
+      <section class="card">
+        <div class="card-head">
+          <h3>Approved candidates</h3>
+          <span id="approved-count" class="muted small"></span>
+        </div>
+        <p class="muted small card-note">Everyone booked for an induction, newest decisions first.</p>
+        <div id="approved-table" class="table-wrap"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h3>Needs a person</h3>
+          <span id="flagged-count" class="muted small"></span>
+        </div>
+        <p class="muted small card-note">Flagged by a rule check or by the model draft.</p>
+        <div id="flagged-table" class="table-wrap"></div>
+      </section>
     </section>
 
-    <section id="detail" class="detail-pane" aria-live="polite">
-      <p class="empty">Select an application to see its draft and rule checks.</p>
+    <section id="view-queue" class="view layout hidden">
+      <section class="list-pane" aria-label="Applications">
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search name, id, text…" autocomplete="off">
+          <div class="filter-row">
+            <select id="filter-review">
+              <option value="">Any review state</option>
+              <option value="yes">Needs review</option>
+              <option value="no">No review flag</option>
+            </select>
+            <select id="filter-decision">
+              <option value="">Any decision</option>
+              <option value="none">Undecided</option>
+              <option value="book_induction">Book induction</option>
+              <option value="request_info">Ask for more info</option>
+              <option value="decline">Decline</option>
+            </select>
+          </div>
+          <div class="filter-row">
+            <select id="filter-area">
+              <option value="">Any area</option>
+            </select>
+            <select id="filter-rule">
+              <option value="">Any rule result</option>
+              <option value="fail">Has a failed check</option>
+              <option value="unclear">Has an unclear check</option>
+            </select>
+          </div>
+          <p id="list-count" class="count"></p>
+        </div>
+        <ul id="list" class="list"></ul>
+      </section>
+
+      <section id="detail" class="detail-pane" aria-live="polite">
+        <p class="empty">Select an application to see its draft and rule checks.</p>
+      </section>
     </section>
   </main>
 

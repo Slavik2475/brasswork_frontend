@@ -11,5 +11,5 @@ services:
         value: https://brasswork-api.onrender.com
     headers:
       - path: /*
-        name: X-Cache-Control
+        name: Cache-Control
         value: no-store

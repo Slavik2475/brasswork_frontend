@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brasswork application review</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Brasswork application review</h1>
+      <p class="tagline">The model drafts. A person decides.</p>
+    </div>
+    <div class="topbar-right">
+      <div id="summary" class="summary"></div>
+      <a id="export-link" class="button ghost" href="#">Export decisions.csv</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="list-pane" aria-label="Applications">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search name, id, text…" autocomplete="off">
+        <div class="filter-row">
+          <select id="filter-review">
+            <option value="">Any review state</option>
+            <option value="yes">Needs review</option>
+            <option value="no">No review flag</option>
+          </select>
+          <select id="filter-decision">
+            <option value="">Any decision</option>
+            <option value="none">Undecided</option>
+            <option value="book_induction">Book induction</option>
+            <option value="request_info">Ask for more info</option>
+            <option value="decline">Decline</option>
+          </select>
+        </div>
+        <div class="filter-row">
+          <select id="filter-area">
+            <option value="">Any area</option>
+          </select>
+          <select id="filter-rule">
+            <option value="">Any rule result</option>
+            <option value="fail">Has a failed check</option>
+            <option value="unclear">Has an unclear check</option>
+          </select>
+        </div>
+        <p id="list-count" class="count"></p>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <section id="detail" class="detail-pane" aria-live="polite">
+      <p class="empty">Select an application to see its draft and rule checks.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

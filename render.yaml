@@ -4,7 +4,7 @@ services:
     runtime: static
     rootDir: .
     buildCommand: bash build.sh
-    staticPublishPath: .
+    staticPublishPath: .redeploy
     envVars:
       # Where the review API lives (the brasswork_backend service).
       - key: API_BASE

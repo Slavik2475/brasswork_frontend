@@ -8,9 +8,8 @@ services:
     envVars:
       # Where the review API lives (the brasswork_backend service).
       - key: API_BASE
-        value: https://brasswork-api-redeploy.onrender.com
+        value: https://brasswork-api.onrender.com
     headers:
       - path: /*
         name: Cache-Control
         value: no-store
-

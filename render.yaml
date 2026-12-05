@@ -2,7 +2,7 @@ services:
   - type: web
     name: brasswork-frontend
     runtime: static
-    rootDir: .
+    rootDir: .redeploy
     buildCommand: bash build.sh
     staticPublishPath: .
     envVars:
